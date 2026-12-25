@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROAST & POL — Specialty Coffee & Gujarat Heritage</title>
+
+  <!-- Google Fonts: Editorial Serif + Refined Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --sandstone: #f3eadc;
+      --sandstone-light: #faf5ec;
+      --sandstone-deep: #e6d7c1;
+      --terracotta: #b85c38;
+      --terracotta-dark: #8c4125;
+      --indigo: #23395d;
+      --indigo-muted: #324a73;
+      --teak: #2e2017;
+      --brass: #b08d57;
+      --brass-soft: rgba(176, 141, 87, 0.35);
+      --ink: #241b15;
+      --ink-muted: #5c4b3f;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--sandstone);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--sandstone);
+      position: relative;
+    }
+
+    /* Subtle 5% opacity SVG Kutch / Jaali inspired background motif */
+    .jaali-bg-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232e2017' stroke-width='1'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 16L64 40L40 64L16 40Z'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='80' cy='0' r='6'/%3E%3Ccircle cx='0' cy='80' r='6'/%3E%3Ccircle cx='80' cy='80' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Faint Kutch-inspired horizontal border motif */
+    .kutch-border {
+      width: 100%;
+      height: 18px;
+      opacity: 0.09;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='18' viewBox='0 0 48 18' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2323395d' stroke-width='1.2'%3E%3Cpath d='M0 9L12 1L24 9L36 1L48 9L36 17L24 9L12 17Z'/%3E%3Ccircle cx='12' cy='9' r='2' fill='%23b85c38'/%3E%3Ccircle cx='36' cy='9' r='2' fill='%23b85c38'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      background: rgba(243, 234, 220, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--brass-soft);
+    }
+
+    .brand-mark {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--teak);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-mark span.diamond {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--terracotta);
+      transform: rotate(45deg);
+    }
+
+    nav {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--teak);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--terracotta);
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.2rem;
+      border: 1px solid var(--brass);
+      color: var(--teak);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: var(--sandstone-light);
+    }
+
+    /* Pinned Hero Section with Canvas Scrubbing */
+    .hero-pin-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--teak);
+      z-index: 1;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-overlay-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at center,
+        rgba(46, 32, 23, 0.18) 0%,
+        rgba(46, 32, 23, 0.58) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(176, 141, 87, 0.45);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.5rem;
+      color: var(--sandstone-light);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: #e2c598;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(3.6rem, 10vw, 8.5rem);
+      line-height: 0.94;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      color: var(--sandstone-light);
+      text-shadow: 0 8px 32px rgba(24, 15, 10, 0.45);
+      will-change: transform, opacity;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.6rem;
+      max-width: 520px;
+      font-size: 1rem;
+      line-height: 1.65;
+      font-weight: 300;
+      color: rgba(250, 245, 236, 0.88);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      color: #e2c598;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, var(--brass), transparent);
+    }
+
+    /* Main Content Wrapper */
+    main {
+      position: relative;
+      z-index: 2;
+      background: var(--sandstone);
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6.5rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--terracotta);
+      margin-bottom: 0.85rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 5vw, 3.7rem);
+      color: var(--teak);
+      line-height: 1.1;
+    }
+
+    /* Story / Editorial Framing */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .editorial-frame {
+      position: relative;
+      padding: 1.25rem;
+      border: 1px solid var(--brass);
+      background: var(--sandstone-light);
+    }
+
+    .editorial-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(46, 32, 23, 0.14);
+      pointer-events: none;
+    }
+
+    .arch-visual {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, #3c281c 0%, #6d4329 45%, #b85c38 100%);
+      border-top-left-radius: 180px;
+      border-top-right-radius: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.2rem;
+      color: var(--sandstone-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch-visual::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(226, 197, 152, 0.35);
+      border-top-left-radius: 168px;
+      border-top-right-radius: 168px;
+      pointer-events: none;
+    }
+
+    .arch-caption {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.65rem;
+      font-style: italic;
+      line-height: 1.3;
+      position: relative;
+      z-index: 1;
+    }
+
+    .arch-meta {
+      margin-top: 0.75rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e2c598;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-copy p {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--brass-soft);
+    }
+
+    .stat-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.2rem;
+      color: var(--indigo);
+      line-height: 1;
+    }
+
+    .stat-label {
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    /* Tasting / Menu Cards */
+    .menu-section {
+      background: var(--sandstone-light);
+      border-top: 1px solid var(--brass-soft);
+      border-bottom: 1px solid var(--brass-soft);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .tasting-card {
+      background: var(--sandstone);
+      border: 1px solid var(--brass-soft);
+      padding: 2.4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .tasting-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brass);
+      box-shadow: 0 18px 36px rgba(46, 32, 23, 0.08);
+    }
+
+    .card-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--indigo);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.9rem;
+      color: var(--teak);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .card-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .note-pill {
+      font-size: 0.7rem;
+      padding: 0.28rem 0.65rem;
+      border: 1px solid rgba(184, 92, 56, 0.35);
+      color: var(--terracotta-dark);
+      background: rgba(184, 92, 56, 0.06);
+      letter-spacing: 0.05em;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(46, 32, 23, 0.12);
+    }
+
+    .card-price {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+      color: var(--teak);
+      font-weight: 600;
+    }
+
+    .card-origin {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    /* Footer: Location & Hours */
+    footer {
+      background: var(--indigo);
+      color: var(--sandstone-light);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 3.5rem;
+    }
+
+    .footer-brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.14em;
+      color: #f3eadc;
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: rgba(243, 234, 220, 0.76);
+      max-width: 340px;
+    }
+
+    .footer-heading {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: #e2c598;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .footer-list {
+      list-style: none;
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: rgba(243, 234, 220, 0.85);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(226, 197, 152, 0.2);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: rgba(243, 234, 220, 0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .story-grid, .menu-grid, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 1rem 1.5rem;
+      }
+      nav {
+        gap: 1.2rem;
+      }
+      .story-grid {
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+      .hero-frame {
+        inset: 12px;
+      }
+      .section {
+        padding: 4.5rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="jaali-bg-pattern" aria-hidden="true"></div>
+
+  <header id="site-header">
+    <a href="#" class="brand-mark">
+      <span class="diamond"></span>
+      ROAST &amp; POL
+    </a>
+    <nav>
+      <a href="#story">Heritage</a>
+      <a href="#menu">Tasting Menu</a>
+      <a href="#visit" class="nav-cta">Visit the Pol</a>
+    </nav>
+  </header>
+
+  <!-- Pinned Hero with Canvas Sequence & Zooming Headline -->
+  <section class="hero-pin-wrapper" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay-vignette"></div>
+    <div class="hero-frame"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-hero">Ahmedabad Courtyard Roastery &bull; Est. 2026</p>
+      <h1 class="hero-title" id="hero-headline">ROAST &amp; POL</h1>
+      <p class="hero-subtitle reveal-hero">
+        Small-batch Indian specialty coffee brewed beneath carved teak arches,
+        served in hand-thrown terracotta.
+      </p>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Scroll to Pour</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="kutch-border" aria-hidden="true"></div>
+
+    <!-- Story Section -->
+    <section class="section" id="story">
+      <div class="story-grid">
+        <div class="editorial-frame reveal-up">
+          <div class="arch-visual">
+            <p class="arch-caption">
+              &ldquo;Where morning brass light meets the slow bloom of Chikmagalur cherries.&rdquo;
+            </p>
+            <p class="arch-meta">The Courtyard &bull; Old City Pol</p>
+          </div>
+        </div>
+
+        <div class="story-copy reveal-up">
+          <span class="section-label">Our Heritage</span>
+          <h2 class="section-title" style="margin-bottom: 1.5rem;">
+            Architectural Calm, Single-Origin Craft
+          </h2>
+          <p>
+            Tucked inside a restored courtyard lane inspired by Gujarat&rsquo;s traditional
+            <em>pol</em> houses, ROAST &amp; POL balances quiet heritage with modern espresso
+            precision. Sun-baked sandstone walls, hand-oiled teak beams, and subtle indigo
+            textiles frame every cup.
+          </p>
+          <p>
+            We roast lightly in weekly micro-batches to highlight bright citrus, jaggery
+            sweetness, and warm spice notes from shade-grown estates across Southern India.
+          </p>
+
+          <div class="story-stats">
+            <div>
+              <div class="stat-num">18h</div>
+              <div class="stat-label">Slow Cold Steep</div>
+            </div>
+            <div>
+              <div class="stat-num">93°C</div>
+              <div class="stat-label">Precision Brew</div>
+            </div>
+            <div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Indian Estates</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasting / Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="section">
+        <div class="section-header reveal-up">
+          <span class="section-label">Seasonal Tasting Bar</span>
+          <h2 class="section-title">Signature Pours &amp; Plates</h2>
+        </div>
+
+        <div class="menu-grid">
+          <article class="tasting-card reveal-up">
+            <div>
+              <div class="card-tag">Pour Over &bull; V60</div>
+              <h3 class="card-title">Chikmagalur Honey</h3>
+              <p class="card-desc">
+                Washed and red-honey processed Arabica pulled clean over glass, served beside
+                a warm terracotta tasting cup.
+              </p>
+              <div class="card-notes">
+                <span class="note-pill">Blood Orange</span>
+                <span class="note-pill">Palm Jaggery</span>
+                <span class="note-pill">Cardamom</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">₹260</span>
+              <span class="card-origin">Baba Budangiri</span>
+            </div>
+          </article>
+
+          <article class="tasting-card reveal-up">
+            <div>
+              <div class="card-tag">House Espresso</div>
+              <h3 class="card-title">Indigo Cortado</h3>
+              <p class="card-desc">
+                Double ristretto of our medium-roast Pol Blend balanced with velvety micro-foam
+                and a hint of raw cane sugar.
+              </p>
+              <div class="card-notes">
+                <span class="note-pill">Dark Cacao</span>
+                <span class="note-pill">Toasted Walnut</span>
+                <span class="note-pill">Caramel</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">₹240</span>
+              <span class="card-origin">Araku Valley</span>
+            </div>
+          </article>
+
+          <article class="tasting-card reveal-up">
+            <div>
+              <div class="card-tag">Cold Brew &bull; Tonic</div>
+              <h3 class="card-title">Kutch Citrus Tonic</h3>
+              <p class="card-desc">
+                18-hour cold-steeped concentrate poured over botanical tonic water, cracked ice,
+                and charred Gondhoraj lime peel.
+              </p>
+              <div class="card-notes">
+                <span class="note-pill">Bergamot</span>
+                <span class="note-pill">Crisp Tonic</span>
+                <span class="note-pill">Wild Honey</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">₹290</span>
+              <span class="card-origin">Coorg High Altitude</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="kutch-border" aria-hidden="true"></div>
+  </main>
+
+  <!-- Location / Hours Footer -->
+  <footer id="visit">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">ROAST &amp; POL</div>
+        <p class="footer-tagline">
+          A courtyard specialty coffee roastery celebrating Gujarat&rsquo;s architectural warmth
+          and India&rsquo;s finest single-origin harvests.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Location</h4>
+        <ul class="footer-list">
+          <li>No. 14, Haveli Courtyard Lane</li>
+          <li>Navrangpura &bull; Old Pol Quarter</li>
+          <li>Ahmedabad, Gujarat 380009</li>
+          <li style="margin-top: 0.6rem; color: #e2c598;">hello@roastandpol.in</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Hours</h4>
+        <ul class="footer-list">
+          <li>Tue – Fri &nbsp;&middot;&nbsp; 8:00 AM – 8:30 PM</li>
+          <li>Sat – Sun &nbsp;&middot;&nbsp; 7:30 AM – 9:30 PM</li>
+          <li>Monday &nbsp;&middot;&nbsp; Roasting Day (Closed)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 ROAST &amp; POL. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Header scroll tint
+    const header = document.getElementById("site-header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    // ------------------------------------------------------------------
+    // Procedural Canvas Image Sequence (60 frames scrubbed on scroll)
+    // Simulates a golden-hour courtyard arch & terracotta coffee pour
+    // ------------------------------------------------------------------
+    const canvas = document.getElementById("hero-canvas");
+    const ctx = canvas.getContext("2d");
+    const frameCount = 60;
+    const state = { frame: 0 };
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderFrame(Math.round(state.frame));
+    }
+
+    function renderFrame(index) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const progress = index / (frameCount - 1); // 0 to 1
+
+      // Warm golden-hour sandstone-to-teak sky/interior gradient
+      const bg = ctx.createRadialGradient(
+        w * (0.5 + progress * 0.08),
+        h * (0.42 - progress * 0.06),
+        w * 0.05,
+        w * 0.5,
+        h * 0.5,
+        Math.max(w, h) * 0.85
+      );
+      bg.addColorStop(0, `rgba(218, 152, 92, ${0.95 - progress * 0.15})`);
+      bg.addColorStop(0.45, `rgba(138, 69, 41, 0.92)`);
+      bg.addColorStop(1, `rgba(38, 24, 17, 1)`);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle zooming architectural teak archways (depth parallax)
+      for (let i = 0; i < 3; i++) {
+        const layerScale = 1 + progress * (0.35 + i * 0.25);
+        const archW = Math.min(w * 0.52, 560) * (1 - i * 0.18) * layerScale;
+        const archH = Math.min(h * 0.78, 680) * (1 - i * 0.12) * layerScale;
+        const x = w / 2 - archW / 2;
+        const y = h / 2 - archH / 2 + h * 0.08;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(x, h);
+        ctx.lineTo(x, y + archW / 2);
+        ctx.arc(w / 2, y + archW / 2, archW / 2, Math.PI, 0, false);
+        ctx.lineTo(x + archW, h);
+        ctx.lineWidth = i === 0 ? 2 : 1.2;
+        ctx.strokeStyle =
+          i === 0
+            ? `rgba(176, 141, 87, ${0.42 - progress * 0.15})`
+            : `rgba(243, 234, 220, ${0.14})`;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Stylized rising steam & golden dust particles
+      for (let p = 0; p < 18; p++) {
+        const seed = p * 97.3;
+        const px = ((seed * 13) % w) + Math.sin(progress * Math.PI * 2 + p) * 28;
+        const py = h - (((seed * 7) % h) + progress * h * 0.65) % h;
+        const radius = 1.5 + (p % 4) * 1.1;
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 220, 178, ${0.18 + (p % 3) * 0.08})`;
+        ctx.fill();
+      }
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    // Pinned Hero ScrollTrigger: scrubs canvas frames + zooms headline
+    const heroTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#hero",
+        start: "top top",
+        end: "+=140%",
+        scrub: 1,
+        pin: true,
+        anticipatePin: 1
+      }
+    });
+
+    heroTl
+      .to(state, {
+        frame: frameCount - 1,
+        ease: "none",
+        onUpdate: () => renderFrame(Math.round(state.frame))
+      }, 0)
+      .to("#hero-headline", {
+        scale: 1.55,
+        opacity: 0.12,
+        y: -30,
+        ease: "power2.inOut"
+      }, 0)
+      .to(".reveal-hero, .scroll-cue", {
+        opacity: 0,
+        y: -20,
+        ease: "power1.out"
+      }, 0);
+
+    // Reveal animations for below-the-fold sections
+    gsap.utils.toArray(".reveal-up").forEach((el) => {
+      gsap.from(el, {
+        y: 42,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 84%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    });
+  </script>
+</body>
+</html>
